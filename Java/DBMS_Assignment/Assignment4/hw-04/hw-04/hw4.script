@@ -1,0 +1,217 @@
+Script started on 2021-03-29 14:43:10-0500
+]0;neha@turing: ~/dbms/jdbc[01;32mneha@turing[00m:[01;34m~/dbms/jdbc[00m$ make reset
+bash createhw4data.sh
+Tables_in_neha
+Employee
+InventoryMgmt
+Item
+Sales
+Supplier
+]0;neha@turing: ~/dbms/jdbc[01;32mneha@turing[00m:[01;34m~/dbms/jdbc[00m$ make
+rm -f *.class
+javac *.java
+java -cp .:mysql-connector-java-5.1.40-bin.jar Main
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+1
+Enter supplier country
+Yemen
+id,  name,  phoneNumber,  name,  roastingType
+3,  Port Of Mokha,  9671234567,  Alwadi,  L
+3,  Port Of Mokha,  9671234567,  Aldurrar,  M
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+1
+Enter supplier country
+Germany
+No supplier found
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+2
+Enter Supplier name
+Mercon
+Enter Supplier phone number
++502000111
+Enter Supplier country
+Guatemala
+Enter coffee name
+Alwadi
+Enter total availability
+20
+id,  name,  phoneNumber,  country
+11,  Mercon,  +502000111,  Guatemala
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+2
+Enter Supplier name
+Best Coffee
+Enter Supplier phone number
++203044666
+Enter Supplier country
+India
+Enter coffee name
+Abbb
+Enter total availability
+12
+Unknown Coffee, Supplier not added
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+3
+Enter Employee name
+Jamal
+name,  roastingType,  totalSales
+Antigua,  M,  3
+Arabica,  D,  1
+Hambela Kirite,  M,  2
+Png,  M,  1
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+3
+Enter Employee name
+Isaiah
+No item sold by this employee
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+3
+Enter Employee name
+Amy
+No item sold by this employee
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+4
+Enter Item
+Antigua
+Enter Quantity
+30
+Before
+ItemName, TotalItemSales
+Antigua, 20
+After
+ItemName, TotalItemSales
+Antigua, 50
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+4
+Enter Item
+Robusta
+Enter Quantity
+12
+This item does not exists in inventory
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+5
+Enter transaction id
+1001
+transId,  itemId,  discount,  purchaseDate,  employeeId,  status,  quantity
+1001,  2,  0,  2021-02-01,  10,  Reversed,  10
+itemId,  supplierID,  totalItemSales,  totalAvailable
+2,  4,  19,  45
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+5
+Enter transaction id
+1001
+Transaction already reversed
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+5
+Enter transaction id
+1020
+Transaction id not present
+
+Enter the following options
+Option 1: Supplier by Country
+Option 2: Add Supplier
+Option 3: Employee Performance
+Option 4: Update Item
+Option 5: Cancel Sales
+Option 6: Quit
+
+6
+Exiting....
+]0;neha@turing: ~/dbms/jdbc[01;32mneha@turing[00m:[01;34m~/dbms/jdbc[00m$ exit
+
+Script done on 2021-03-29 14:51:28-0500

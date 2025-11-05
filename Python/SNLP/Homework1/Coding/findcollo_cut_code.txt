@@ -1,0 +1,65 @@
+def tokenize_lemmatize(text):
+    word_tokens = word_tokenize(text)
+    # provide context i.e. part-of-speech
+    lemmas = [lemmatizer.lemmatize(word, pos ='v') for word in word_tokens]
+    return lemmas
+
+
+# Method to filter only Nouns, verbs, Adjectives and adverbs
+def filter_NVAdjAdv(tokens):
+    newList=[]
+    for list in tokens:
+        if (list[1] == 'RB') or (list[1] == 'RBP'):
+            newList.append(list)
+        elif (list[1] == 'RBS'  or list[1] == 'VBZ'):
+            newList.append(list)
+        elif (list[1] == 'JJ' or list[1] == 'JJR'):
+            newList.append(list)
+        elif (list[1] == 'JJS' or list[1] == 'NN'):
+            newList.append(list)
+        elif (list[1] == 'NNS' or list[1] == 'NNP'):
+            newList.append(list)
+        elif (list[1] == 'NNPS' or list[1] == 'VB'):
+            newList.append(list)
+        elif (list[1] == 'VBD' or list[1] == 'VBG'):
+            newList.append(list)
+        elif (list[1] == 'VBN' or list[1] == 'VBP'):
+            newList.append(list)
+    untaged = nltk.untag(newList)
+    return untaged
+
+
+with open(token_file, 'r') as tf:
+    for line in tf:
+        tokens = tokenize_lemmatize(line)
+        #text = cleaning(line)
+        tagged = nltk.pos_tag(tokens)
+        newTokens = filter_NVAdjAdv(tagged)
+        bigrams = [(newTokens[i-1], newTokens[i]) for i in range(1, len(newTokens))]
+        for c in set(bigrams):
+            count = bigrams.count(c)
+            if (newDic.get(c) != None):
+                new_count = count+newDic.get(c)
+                newDic.update({c:new_count})
+            else :
+                newDic.setdefault(c, count)
+        if not line:
+            tf.close()
+            break
+
+
+#print(newDic)
+
+cl = open("collocation_1.txt", 'w')
+sorted_values = sorted(newDic.items(), key=lambda x: x[1])
+#i= 0 # len(sorted_values) -1
+cl.write("Bigrams and it's frequency\n")
+for elem in reversed(sorted_values):
+    # print(elem[0], " ::", elem[1])
+    if elem[1] != 1:
+        string = str(elem)
+        cl.write(string)
+        cl.write("\n")
+    else :            # < (len(sorted_dict) -101)/ > 100:
+        cl.close()
+        break

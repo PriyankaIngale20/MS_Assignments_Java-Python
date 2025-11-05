@@ -1,0 +1,131 @@
+
+# vocab_set1 = {}    # for total corpus of set1
+# vocab_set2 = {}    # for total corpus of set2
+# vocab_set3 = {}    # for total corpus of set3
+# vocab_set4 = {}    # for total corpus of set4
+# vocab_set5 = {}    # for total corpus of set5
+# vocab_set6 = {}    # for total corpus of set6
+
+# set1_vocab = 'set1_vocab.txt'    # for total corpus of set1
+# set2_vocab = 'set2_vocab.txt'   # for total corpus of set2
+# set3_vocab = 'set3_vocab.txt'    # for total corpus of set3
+# set4_vocab = 'set4_vocab.txt'    # for total corpus of set4
+# set5_vocab = 'set5_vocab.txt'   # for total corpus of set5
+# set6_vocab = 'set6_vocab.txt'   # for total corpus of set6
+
+
+# set1_class1_train ={}
+# set1_class2_train ={}
+# set2_class1_train ={}
+# set2_class2_train ={}
+# set3_class1_train ={}
+# set3_class2_train ={}
+# set4_class1_train ={}
+# # set4_class2_train ={}   # set3 class 2 and set4 class4 are same files
+# set5_class1_train ={}
+# set5_class2_train ={}
+# set6_class1_train ={}
+# set6_class2_train ={}
+
+# night_train = 'night_train.txt'
+# seat_train = 'seat_train.txt'
+# kitchen_train = 'kitchen_train.txt'
+# cough_train = 'cough_train.txt'
+# car_train = 'car_train.txt'
+# bike_train = 'bike_train.txt'
+# manufacturer_train = 'manufacturer_train.txt'
+# # op_bike2_test = 'bike2_test.txt'
+# big_train = 'big_train.txt'
+# small_train = 'small_train.txt'
+# huge_train = 'huge_train.txt'
+# heavy_train = 'heavy_train.txt'
+#
+# set1_class1_test ={}
+# set1_class2_test ={}
+# set2_class1_test ={}
+# set2_class2_test ={}
+# set3_class1_test ={}
+# set3_class2_test ={}
+# set4_class1_test ={}
+# set4_class2_test ={}
+# set5_class1_test ={}
+# set5_class2_test ={}
+# set6_class1_test ={}
+# set6_class2_test ={}
+# set6_class2_test ={}
+#
+# night_test = 'night_test.txt'
+# seat_test = 'seat_test.txt'
+# kitchen_test = 'kitchen_test.txt'
+# cough_test = 'cough_test.txt'
+# car_test = 'car_test.txt'
+# bike_test = 'bike_test.txt'
+# manufacturer_test = 'manufacturer_test.txt'
+# bike2_test = 'bike2_test.txt'
+# big_test = 'big_test.txt'
+# small_test = 'small_test.txt'
+# huge_test = 'huge_test.txt'
+# heavy_test = 'heavy_test.txt'
+
+
+def read_textToDic(input_file):
+    dic ={}
+    with open(input_file, 'r') as inf:
+        for line in inf:
+            line= re.sub(r'\n', '', line)
+            line= re.sub(r"[\(\)\'\']", '', line)
+            ln= line.split(',')
+            dic.update({ln[0]:ln[1]})
+    return dic
+
+
+def write_dic(filename):
+    dic ={}
+    with open(filename, 'r') as tf:
+        for line in tf:
+            token_list = word_tokenize(line)
+            for token in set(token_list):
+                cnt = token_list.count(token)
+                if (dic.get(token) != None):  # already in dictionary
+                    n_cnt = cnt + dic.get(token)
+                    dic.update({token: n_cnt})
+                else:    # token not yet in dictionary
+                    dic.setdefault(token, cnt)
+            if not line:
+                tf.close()
+                break
+    return dic
+
+
+vocab_set1 = read_textToDic(set1_vocab)
+print(vocab_set1)
+vocab_set2 = read_textToDic(set2_vocab)
+vocab_set3 = read_textToDic(set3_vocab)
+vocab_set4 = read_textToDic(set4_vocab)
+vocab_set5 = read_textToDic(set5_vocab)
+vocab_set6 = read_textToDic(set6_vocab)
+
+set1_class1_train = write_dic(night_train)
+set1_class2_train = write_dic(seat_train)
+set2_class1_train = write_dic(kitchen_train)
+set2_class2_train = write_dic(cough_train)
+set3_class1_train = write_dic(car_train)
+set3_class2_train = write_dic(bike_train)
+set4_class1_train = write_dic(manufacturer_train)
+set5_class1_train = write_dic(big_train)
+set5_class2_train = write_dic(small_train)
+set6_class1_train = write_dic(huge_train)
+set6_class2_train = write_dic(heavy_train)
+
+set1_class1_test = write_dic(night_test)
+set1_class2_test = write_dic(seat_test)
+set2_class1_test = write_dic(kitchen_test)
+set2_class2_test = write_dic(cough_test)
+set3_class1_test = write_dic(car_test)
+set3_class2_test = write_dic(bike_test)
+set4_class1_test = write_dic(manufacturer_test)
+set4_class2_test = write_dic(bike2_test)
+set5_class1_test = write_dic(big_test)
+set5_class2_test = write_dic(small_test)
+set6_class1_test = write_dic(huge_test)
+set6_class2_test = write_dic(heavy_test)

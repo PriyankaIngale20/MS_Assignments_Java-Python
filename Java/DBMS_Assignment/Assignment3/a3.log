@@ -1,0 +1,390 @@
+mysql> CREATE DATABASE pingale;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> USE pingale;
+Database changed
+mysql> CREATE TABLE Supplier (
+    -> id int,
+    -> name char(50) NOT NULL,
+    -> phone char(25) NOT NULL,
+    -> email varchar(50) NOT NULL,
+    -> PRIMARY KEY (id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> DESC Supplier;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| id    | int(11)     | NO   | PRI | NULL    |       |
+| name  | char(50)    | NO   |     | NULL    |       |
+| phone | char(25)    | NO   |     | NULL    |       |
+| email | varchar(50) | NO   |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> CREATE TABLE Item (
+    -> id int,
+    -> name char(50) NOT NULL,
+    -> supplierID int NOT NULL,
+    -> quantity int NOT NULL,
+    -> unitPrice FLOAT(6) NOT NULL,
+    -> PRIMARY KEY (id),
+    -> FOREIGN KEY (supplierID) REFERENCES Supplier(id) ON DELETE RESTRICT,
+    -> CHECK (quantity>=0)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> DESC Item;
++------------+----------+------+-----+---------+-------+
+| Field      | Type     | Null | Key | Default | Extra |
++------------+----------+------+-----+---------+-------+
+| id         | int(11)  | NO   | PRI | NULL    |       |
+| name       | char(50) | NO   |     | NULL    |       |
+| supplierID | int(11)  | NO   | MUL | NULL    |       |
+| quantity   | int(11)  | NO   |     | NULL    |       |
+| unitPrice  | float    | NO   |     | NULL    |       |
++------------+----------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Employee (
+    -> id int,
+    -> name char(50) NOT NULL,
+    -> role char(50) NOT NULL,
+    -> phone char(25) NOT NULL,
+    -> address char(50) NOT NULL,
+    -> startDate date NOT NULL,
+    -> PRIMARY KEY (id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> DESC Employee;
++-----------+----------+------+-----+---------+-------+
+| Field     | Type     | Null | Key | Default | Extra |
++-----------+----------+------+-----+---------+-------+
+| id        | int(11)  | NO   | PRI | NULL    |       |
+| name      | char(50) | NO   |     | NULL    |       |
+| role      | char(50) | NO   |     | NULL    |       |
+| phone     | char(25) | NO   |     | NULL    |       |
+| address   | char(50) | NO   |     | NULL    |       |
+| startDate | date     | NO   |     | NULL    |       |
++-----------+----------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Sales (
+    -> id int,
+    -> employeeID int NOT NULL,
+    -> gratuity FLOAT(6),
+    -> total float(6) NOT NULL,
+    -> createAt timestamp NOT NULL,
+    -> updatedAt timestamp NULL,
+    -> PRIMARY KEY (id),
+    -> FOREIGN KEY (employeeId) REFERENCES Employee(id) ON DELETE RESTRICT
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> DESC Sales;
++------------+-----------+------+-----+-------------------+-----------------------------+
+| Field      | Type      | Null | Key | Default           | Extra                       |
++------------+-----------+------+-----+-------------------+-----------------------------+
+| id         | int(11)   | NO   | PRI | NULL              |                             |
+| employeeID | int(11)   | NO   | MUL | NULL              |                             |
+| gratuity   | float     | YES  |     | NULL              |                             |
+| total      | float     | NO   |     | NULL              |                             |
+| createAt   | timestamp | NO   |     | CURRENT_TIMESTAMP | on update CURRENT_TIMESTAMP |
+| updatedAt  | timestamp | YES  |     | NULL              |                             |
++------------+-----------+------+-----+-------------------+-----------------------------+
+6 rows in set (0.00 sec)
+
+mysql> CREATE TABLE SaleItems (
+    -> saleID int NOT NULL,
+    -> itemID int NOT NULL,
+    -> quantity int,
+    -> total float(6),
+    -> CONSTRAINT saleItem_ID PRIMARY KEY (saleID, itemID),
+    -> FOREIGN KEY (saleID) REFERENCES Sales(id) ON DELETE RESTRICT,
+    -> FOREIGN KEY (itemID) REFERENCES Item(id) ON DELETE RESTRICT,
+    -> CHECK (quantity>=1 AND total>=0)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> DESC SaleItems;
++----------+---------+------+-----+---------+-------+
+| Field    | Type    | Null | Key | Default | Extra |
++----------+---------+------+-----+---------+-------+
+| saleID   | int(11) | NO   | PRI | NULL    |       |
+| itemID   | int(11) | NO   | PRI | NULL    |       |
+| quantity | int(11) | YES  |     | NULL    |       |
+| total    | float   | YES  |     | NULL    |       |
++----------+---------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> show tables;
++-------------------+
+| Tables_in_pingale |
++-------------------+
+| Employee          |
+| Item              |
+| SaleItems         |
+| Sales             |
+| Supplier          |
++-------------------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO Supplier VALUES (1, 'Coco Fresh Tea & Juice', '7183532709', 'marketing@cocobubbletea.com');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Supplier VALUES (3, 'Sharetea', '4052122339', 'service@1992sharetea.com');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Supplier VALUES (4, 'Boba Guys', '4159672622', 'support@bobaguys.zendesk.com');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Supplier VALUES (8, 'Kung Fu Tea','8555389888', 'info@kfteausa.com');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Supplier VALUES (15, 'Fat Straws', '4695472195', 'smile@fatstraws.net');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM Supplier;
++----+------------------------+------------+------------------------------+
+| id | name                   | phone      | email                        |
++----+------------------------+------------+------------------------------+
+|  1 | Coco Fresh Tea & Juice | 7183532709 | marketing@cocobubbletea.com  |
+|  3 | Sharetea               | 4052122339 | service@1992sharetea.com     |
+|  4 | Boba Guys              | 4159672622 | support@bobaguys.zendesk.com |
+|  8 | Kung Fu Tea            | 8555389888 | info@kfteausa.com            |
+| 15 | Fat Straws             | 4695472195 | smile@fatstraws.net          |
++----+------------------------+------------+------------------------------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO Item VALUES (2, 'Classic Black Tea', 3, 68, 3.00);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Item VALUES (3, 'Classic Oolong Tea', 3, 36, 3.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Item VALUES (10, 'Honey Milk Tea', 1, 59, 4.50);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Item VALUES (11, 'Kung Fu Milk Green Tea', 8, 5, 4.50);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Item VALUES (15, 'Mango & Passion Fruit Tea', 3, 15, 5.00);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Item VALUES (20, 'Matcha Milk Tea', 4, 1, 4.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Item VALUES (21, 'Taro Milk Tea', 15, 3, 4.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM Item;
++----+---------------------------+------------+----------+-----------+
+| id | name                      | supplierID | quantity | unitPrice |
++----+---------------------------+------------+----------+-----------+
+|  2 | Classic Black Tea         |          3 |       68 |         3 |
+|  3 | Classic Oolong Tea        |          3 |       36 |         3 |
+| 10 | Honey Milk Tea            |          1 |       59 |       4.5 |
+| 11 | Kung Fu Milk Green Tea    |          8 |        5 |       4.5 |
+| 15 | Mango & Passion Fruit Tea |          3 |       15 |         5 |
+| 20 | Matcha Milk Tea           |          4 |        1 |         4 |
+| 21 | Taro Milk Tea             |         15 |        3 |         4 |
++----+---------------------------+------------+----------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> INSERT INTO Employee VALUES (1, 'Alice Atkins', 'Manager', '479-555-0171', '4240 Arlington Ave, Jonesboro', '2021-10-12');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Employee VALUES (2, 'Albert Bullock', 'Cashier', '479-555-0149', '383 Rosebud Ave, Hatfield', '2021-10-12');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Employee VALUES (3, 'Juan Scott', 'Cashier', '479-555-0152', '5 Barrington Court, Little Rock', '2021-10-12');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Employee VALUES (4, 'Christine Jarrett', 'Cashier', '479-555-0110', '1484 Mulberry Avenue, Conway', '2021-10-12');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM Employee;
++----+-------------------+---------+--------------+---------------------------------+------------+
+| id | name              | role    | phone        | address                         | startDate  |
++----+-------------------+---------+--------------+---------------------------------+------------+
+|  1 | Alice Atkins      | Manager | 479-555-0171 | 4240 Arlington Ave, Jonesboro   | 2021-10-12 |
+|  2 | Albert Bullock    | Cashier | 479-555-0149 | 383 Rosebud Ave, Hatfield       | 2021-10-12 |
+|  3 | Juan Scott        | Cashier | 479-555-0152 | 5 Barrington Court, Little Rock | 2021-10-12 |
+|  4 | Christine Jarrett | Cashier | 479-555-0110 | 1484 Mulberry Avenue, Conway    | 2021-10-12 |
++----+-------------------+---------+--------------+---------------------------------+------------+
+4 rows in set (0.00 sec)
+
+mysql> INSERT INTO Sales (id, employeeId, total, createAt) VALUES (1, 4, 16.50, '2022-01-17 14:01:24');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Sales (id, employeeId, total, createAt) VALUES (2, 4, 4.00, '2022-01-17 14:15:06');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Sales (id, employeeId, total, createAt) VALUES (3, 3, 17.50, '2022-01-17 15:12:40');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Sales (id, employeeId, total, createAt) VALUES (4, 2, 6.00, '2022-01-17 16:47:11');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Sales (id, employeeId, total, createAt) VALUES (5, 1, 7.50, '2022-01-17 16:58:00');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Sales (id, employeeId, total, createAt) VALUES (6, 2, 4.00, '2022-01-17 17:03:33');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM Sales;
++----+------------+----------+-------+---------------------+-----------+
+| id | employeeID | gratuity | total | createAt            | updatedAt |
++----+------------+----------+-------+---------------------+-----------+
+|  1 |          4 |     NULL |  16.5 | 2022-01-17 14:01:24 | NULL      |
+|  2 |          4 |     NULL |     4 | 2022-01-17 14:15:06 | NULL      |
+|  3 |          3 |     NULL |  17.5 | 2022-01-17 15:12:40 | NULL      |
+|  4 |          2 |     NULL |     6 | 2022-01-17 16:47:11 | NULL      |
+|  5 |          1 |     NULL |   7.5 | 2022-01-17 16:58:00 | NULL      |
+|  6 |          2 |     NULL |     4 | 2022-01-17 17:03:33 | NULL      |
++----+------------+----------+-------+---------------------+-----------+
+6 rows in set (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (1, 20, 2, 8.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (1, 21, 1, 4.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (1, 11, 1, 4.50);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (2, 20, 1, 4.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (3, 20, 1, 4.00);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO SaleItems VALUES (3, 21, 1, 4.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (3, 10, 1, 4.50);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO SaleItems VALUES (3, 15, 1, 5.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (4, 2, 1, 3.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (4, 3, 1, 3.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (5, 3, 1, 3.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (5, 10, 1, 4.50);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO SaleItems VALUES (6, 20, 1, 4.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM SaleItems;
++--------+--------+----------+-------+
+| saleID | itemID | quantity | total |
++--------+--------+----------+-------+
+|      1 |     11 |        1 |   4.5 |
+|      1 |     20 |        2 |     8 |
+|      1 |     21 |        1 |     4 |
+|      2 |     20 |        1 |     4 |
+|      3 |     10 |        1 |   4.5 |
+|      3 |     15 |        1 |     5 |
+|      3 |     20 |        1 |     4 |
+|      3 |     21 |        1 |     4 |
+|      4 |      2 |        1 |     3 |
+|      4 |      3 |        1 |     3 |
+|      5 |      3 |        1 |     3 |
+|      5 |     10 |        1 |   4.5 |
+|      6 |     20 |        1 |     4 |
++--------+--------+----------+-------+
+13 rows in set (0.00 sec)
+
+mysql> SELECT s.name as SupplierName, it.name AS TeaName 
+    -> FROM Supplier s JOIN Item it ON s.id= it.supplierID 
+    -> WHERE it.id = (SELECT itemID FROM
+    -> (SELECT sa.itemID,  sum(sa.quantity) AS maxmode 
+    -> FROM SaleItems sa GROUP BY itemID
+    -> HAVING maxmode = (SELECT max(sumQty) 
+    -> FROM ( SELECT itemID, sum(quantity) AS sumQty FROM SaleItems GROUP BY itemID) si1))si3);
++--------------+-----------------+
+| SupplierName | TeaName         |
++--------------+-----------------+
+| Boba Guys    | Matcha Milk Tea |
++--------------+-----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM Sales;
++----+------------+----------+-------+---------------------+-----------+
+| id | employeeID | gratuity | total | createAt            | updatedAt |
++----+------------+----------+-------+---------------------+-----------+
+|  1 |          4 |     NULL |  16.5 | 2022-01-17 14:01:24 | NULL      |
+|  2 |          4 |     NULL |     4 | 2022-01-17 14:15:06 | NULL      |
+|  3 |          3 |     NULL |  17.5 | 2022-01-17 15:12:40 | NULL      |
+|  4 |          2 |     NULL |     6 | 2022-01-17 16:47:11 | NULL      |
+|  5 |          1 |     NULL |   7.5 | 2022-01-17 16:58:00 | NULL      |
+|  6 |          2 |     NULL |     4 | 2022-01-17 17:03:33 | NULL      |
++----+------------+----------+-------+---------------------+-----------+
+6 rows in set (0.00 sec)
+
+mysql> UPDATE Sales SET gratuity = 0.15*total , updatedAt = now() WHERE 1 = 1;
+Query OK, 6 rows affected (0.01 sec)
+Rows matched: 6  Changed: 6  Warnings: 0
+
+mysql> SELECT * FROM Sales;
++----+------------+----------+-------+---------------------+---------------------+
+| id | employeeID | gratuity | total | createAt            | updatedAt           |
++----+------------+----------+-------+---------------------+---------------------+
+|  1 |          4 |    2.475 |  16.5 | 2022-03-13 22:12:11 | 2022-03-13 22:12:11 |
+|  2 |          4 |      0.6 |     4 | 2022-03-13 22:12:11 | 2022-03-13 22:12:11 |
+|  3 |          3 |    2.625 |  17.5 | 2022-03-13 22:12:11 | 2022-03-13 22:12:11 |
+|  4 |          2 |      0.9 |     6 | 2022-03-13 22:12:11 | 2022-03-13 22:12:11 |
+|  5 |          1 |    1.125 |   7.5 | 2022-03-13 22:12:11 | 2022-03-13 22:12:11 |
+|  6 |          2 |      0.6 |     4 | 2022-03-13 22:12:11 | 2022-03-13 22:12:11 |
++----+------------+----------+-------+---------------------+---------------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT (SUM(total) - SUM(gratuity)) as TotalSalesIn$ FROM Sales;
++--------------------+
+| TotalSalesIn$      |
++--------------------+
+| 47.175000071525574 |
++--------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT e.name as NameOfEmployee, d.quantity as TotalSaleOfTaroMilkTea
+    -> FROM Employee e, 
+    -> (SELECT employeeID, saleID, quantity 
+    -> FROM Sales s, (SELECT saleID, quantity FROM SaleItems WHERE itemID=21) x 
+    -> WHERE s.id = x.saleID ORDER BY employeeID) d
+    -> WHERE d.employeeID = e.id;
++-------------------+------------------------+
+| NameOfEmployee    | TotalSaleOfTaroMilkTea |
++-------------------+------------------------+
+| Christine Jarrett |                      1 |
+| Juan Scott        |                      1 |
++-------------------+------------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT e.name, SUM(s.total) TotalSaleAmount
+    -> FROM Employee e 
+    -> JOIN Sales s ON  s.employeeID= e.id 
+    -> GROUP BY e.id, e.name having TotalSaleAmount = 
+    -> (SELECT Max(a.sum) FROM (SELECT e.id, e.name, SUM(s.total) sum
+    -> FROM Employee e 
+    -> JOIN Sales s ON  s.employeeID= e.id 
+    -> GROUP BY e.id, e.name) a);
++-------------------+-----------------+
+| name              | TotalSaleAmount |
++-------------------+-----------------+
+| Christine Jarrett |            20.5 |
++-------------------+-----------------+
+1 row in set (0.00 sec)
+
+mysql> notee

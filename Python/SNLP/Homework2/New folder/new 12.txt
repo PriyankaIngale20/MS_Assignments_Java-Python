@@ -1,0 +1,47 @@
+		File file = new File(NameOfDataFile);
+		FileReader fileReader = null;
+		try {
+			fileReader = new FileReader(file);
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		// User BufferReader
+		BufferedReader bufferReader = new BufferedReader(fileReader,137);
+
+		// User FileWriter to write content to text file
+		FileWriter writer = null;
+		try {
+			String lineReadRecod = bufferReader.readLine(); // read from buffer
+			String lineOldRecord = String.join("" , oldRecord); // convert record to string
+			writer = new FileWriter(NameOfDataFile);
+			while (lineReadRecod.equals(lineOldRecord)) {
+				
+				for (int i=0; i<oldRecord.length; i++) { 
+					
+					if (i==0) {
+						writer.write(newRecord[i]+ " ");		
+					} else if (i==1) {
+						writer.write(newRecord[i]+ " ");
+					if (i==2) {
+						StringBuilder ar = new StringBuilder(newRecord[i]);
+						ar.setLength(24);
+						writer.write(ar+ " ");
+					} else if (i==3) {
+						StringBuilder ar = new StringBuilder(newRecord[i]);
+						ar.setLength(19);
+						writer.write(ar+ " ");
+					} else if (i==4) {
+						StringBuilder ar = new StringBuilder(newRecord[i]);
+						ar.setLength(77);
+						writer.write(ar+ " ");
+					}
+					}
+				}	
+				overwriteSuccess = true;
+				writer.close();
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+			overwriteSuccess = false;		
+		}		
+		return overwriteSuccess;

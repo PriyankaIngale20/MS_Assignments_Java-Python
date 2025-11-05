@@ -1,0 +1,54 @@
+
+set_vocab = 'set1_vocab.txt'     # sys.argv[1]
+class1_train = 'night_train.txt' # sys.argv[2]
+class2_train = 'seat_train.txt'  # sys.argv[3]
+class1_test = 'night_test.txt'   # sys.argv[4]
+class2_test = 'seat_test.txt'   # sys.argv[5]
+print("Word pair class 1 'night' and class 2 'seat' \nto disambiguate Pseudoword: nightseat")
+
+set_vocab = 'set2_vocab.txt'     # sys.argv[1]
+class1_train = 'kitchen_train.txt' # sys.argv[2]
+class2_train = 'cough_train.txt'  # sys.argv[3]
+class1_test = 'kitchen_test.txt'   # sys.argv[4]
+class2_test = 'cough_test.txt'   # sys.argv[5]
+print("Word pair class 1 'kitchen' and class 2 'cough' \nto disambiguate Pseudoword: kitchencough")
+
+set_vocab = 'set3_vocab.txt'     # sys.argv[1]
+class1_train = 'car_train.txt' # sys.argv[2]
+class2_train = 'bike_train.txt'  # sys.argv[3]
+class1_test = 'car_test.txt'   # sys.argv[4]
+class2_test = 'bike_test.txt'   # sys.argv[5]
+print("Word pair class 1 'car' and class 2 'bike' \nto disambiguate Pseudoword: carbike")
+
+set_vocab = 'set4_vocab.txt'     # sys.argv[1]
+class1_train = 'manufacturer_train.txt' # sys.argv[2]
+class2_train = 'bike_train.txt'  # sys.argv[3]
+class1_test = 'manufacturer_test.txt'   # sys.argv[4]
+class2_test = 'bike2_test.txt'   # sys.argv[5]
+print("Word pair class 1 'manufacturer' and class 2 'bike' \nto disambiguate Pseudoword: manufacturerbike")
+
+set_vocab = 'set5_vocab.txt'     # sys.argv[1]
+class1_train = 'big_train.txt' # sys.argv[2]
+class2_train = 'small_train.txt'  # sys.argv[3]
+class1_test = 'big_test.txt'   # sys.argv[4]
+class2_test = 'small_test.txt'   # sys.argv[5]
+print("Word pair class 1 'big' and class 2 'small' to disambiguate Pseudoword: bigsmall")
+
+set_vocab = 'set6_vocab.txt'     # sys.argv[1]
+class1_train = 'huge_train.txt' # sys.argv[2]
+class2_train = 'heavy_train.txt'  # sys.argv[3]
+class1_test = 'huge_test.txt'   # sys.argv[4]
+class2_test = 'heavy_test.txt'   # sys.argv[5]
+print("Word pair class 1 'huge' and class 2 'heavy' \nto disambiguate Pseudoword: hugeheavy")
+
+BIG 1329 - 1064
+BIKE - 167 - 134
+CAR - 3058 - 2447                
+COUGH - 26 - 21
+HEAVY 476 - 381
+HUGE 621 - 497
+KITCHEN - 82 - 66
+MANUFACTURER - 122 98
+NIGHT - 516 - 413
+SEAT 376 - 301
+SMALL - 1184 - 948
